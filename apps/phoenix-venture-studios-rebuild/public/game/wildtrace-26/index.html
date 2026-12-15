@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#171813">
 <title>Wildtrace 2026 · Hunting Season</title>
 <base href="/game/wildtrace-26/">
-<meta name="description" content="Follow the herd through nine hunts across three landscapes. Play the season, practice or try a bonus challenge in your browser.">
+<meta name="description" content="Explore two seasons across four landscapes. Play the season, practice or try a bonus challenge in your browser.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wildtrace 2026 · Hunting Season">
 <meta property="og:url" content="https://phoenixventurestudios.com/game/wildtrace-26/">
-<meta property="og:description" content="Follow the herd through nine hunts across three landscapes. Play the season, practice or try a bonus challenge in your browser.">
+<meta property="og:description" content="Explore two seasons across four landscapes. Play the season, practice or try a bonus challenge in your browser.">
 <meta property="og:image" content="https://phoenixventurestudios.com/game/wildtrace-26/share.77a95b700c5a2e.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Wildtrace 2026. A whitetail buck at sunset in the mountains.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wildtrace 2026 · Hunting Season">
-<meta name="twitter:description" content="Follow the herd through nine hunts across three landscapes. Play the season, practice or try a bonus challenge in your browser.">
+<meta name="twitter:description" content="Explore two seasons across four landscapes. Play the season, practice or try a bonus challenge in your browser.">
 <meta name="twitter:image" content="https://phoenixventurestudios.com/game/wildtrace-26/share.77a95b700c5a2e.jpg">
 <meta name="twitter:image:alt" content="Wildtrace 2026. A whitetail buck at sunset in the mountains.">
 <link rel="canonical" href="https://phoenixventurestudios.com/game/wildtrace-26/">
@@ -321,7 +321,7 @@ kbd{font:700 1em Barlow,sans-serif;text-transform:uppercase;white-space:pre;lett
 }
 
 .objective .bonusGoal{color:#ffe0a5;font-size:.59em;letter-spacing:.026em;text-transform:none}
-@container (max-width:550px) or (max-height:480px){.objective .bonusGoal{display:none}}
+
 .alarmMeter small{display:block;color:#fbe6bc;font-size:.83em;letter-spacing:.04em;line-height:1.25}
 .alarmMeter small:empty{display:none}
 @container (max-height:440px){.alarmMeter{padding:.2em .26em .38em}.alarmMeter small{font-size:11px}}
@@ -487,6 +487,76 @@ kbd{font:700 1em Barlow,sans-serif;text-transform:uppercase;white-space:pre;lett
   .handheld .hud .banner{top:17%}
   .handheld #center{top:calc(var(--safe-top) + 52px)}
 }
+
+/* Preserve the challenge at the point where the player makes a choice. */
+.handheld .hud .objective .bonusGoal{display:block;color:#ffe2a6;font-size:clamp(12px,3.35vmin,16px);line-height:1.08;margin-top:3px;letter-spacing:0;text-shadow:0 1px 4px #000,0 1px 8px #000}
+.handheld .hud .objective .bonusGoal.missed{color:#f3e3cc}
+.focusButton.costsStar{border-color:#ffc570;color:#ffe3b6}
+.focusButton.costsStar::before{content:'★ ';color:#ffbe55;font-size:.87em;margin-right:.24em}
+#pad:not(.lateral) .step{border-radius:50%;clip-path:circle(50%)}
+@container (max-width:359px) and (orientation:portrait){
+  .handheld .hud .clock{top:calc(var(--safe-top) + 116px)}
+  .handheld .hud .objective{max-width:calc(100% - 156px)}
+}
+@container (max-height:420px) and (orientation:landscape){
+  .handheld .hud .objective{max-width:39cqw}
+  .handheld .hud .banner{top:32%}
+}
+
+.editionLinks{position:absolute;right:calc(var(--edge) + var(--safe-right));bottom:calc(var(--edge) + var(--safe-bottom));display:flex;gap:12px;max-width:50cqw}
+.editionLinks button{background:#101814c9;padding:.5em .8em;min-height:44px;white-space:normal;overflow-wrap:anywhere;border:1px solid #fff5;border-radius:4px;font-size:clamp(16px,2.5vmin,27px)}
+.editionLinks svg,.fieldQuote b{color:var(--amber)}
+.rule span{max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.13em}
+.loadout{background:radial-gradient(ellipse,#30403e,transparent 74%) center/cover no-repeat;height:clamp(88px,17cqh,174px);background-size:contain;background-position:center}
+.fieldQuote{border-left:3px solid var(--amber);padding:.4em .8em;font-size:.83em;line-height:1.25;background:#182021a1;overflow-wrap:anywhere}
+.fieldQuote p{margin:.22em 0}
+.itineraryRow{margin:.6em 0 1em;padding-bottom:.65em;border-bottom:1px solid #fff3}
+.itineraryRow .bar{border:none}
+.portrait{width:30%;border:1px solid #fff7;margin:.5em .5em 0 0}
+.panel .links{flex-wrap:wrap;justify-content:center}
+.expeditionFinish,.itineraryMenu .panel,.equipmentMenu .panel{overflow-y:auto;overflow-wrap:anywhere}
+.expeditionFinish .sub{line-height:1.24;max-width:min(92%,42em);white-space:normal}
+.objective{max-width:39cqw}
+.objective small{overflow-wrap:anywhere;max-width:100%}
+.hud .banner{max-width:88%;white-space:normal;overflow-wrap:anywhere}
+@container (orientation:portrait){
+  .editionLinks{max-width:90cqw;bottom:calc(1cqh + var(--safe-bottom));right:50%;transform:translateX(50%);width:max-content}
+  .editionLinks button{font-size:16px}
+}
+@container (max-height:520px){.itineraryMenu .panel,.equipmentMenu .panel{padding-bottom:28px}.fieldQuote{font-size:16px}}
+
+/* Reserve a separate row underneath Practice and Bonus on short phones. */
+@container (max-aspect-ratio:1/1){
+  .handheld .title{bottom:calc(max(65px,7.8cqh) + var(--safe-bottom))}
+  .handheld .editionLinks{bottom:calc(1.2cqh + var(--safe-bottom))}
+}
+.equipmentMenu .fieldQuote{margin:.65em 0}
+.equipmentMenu .dim{margin-top:.65em}
+.equipmentMenu .action{min-height:48px}
+.equipmentMenu .toggle{margin-left:.75em}
+@container (max-height:540px) and (min-aspect-ratio:1/1){
+  .handheld .equipmentMenu .panel{display:grid;grid-template-columns:minmax(155px,.91fr) minmax(225px,1.35fr);gap:7px 20px;padding:0 6px;align-items:center}
+  .equipmentMenu .panel>header{grid-column:1/-1;grid-row:1;margin:0}
+  .equipmentMenu .panel h2{font-size:28px}
+  .equipmentMenu .panel h3{font-size:19px}
+  .equipmentMenu .panel .bar{padding:4px 0 0;font-size:16px}
+  .equipmentMenu .panel .bar:nth-child(2){grid-column:2;grid-row:2}
+  .equipmentMenu .panel .loadout{grid-column:1;grid-row:2/4;height:clamp(74px,27cqh,122px)}
+  .equipmentMenu .panel .fieldQuote{grid-column:2;grid-row:3;margin:0;padding:.39em .65em;font-size:15px}
+  .equipmentMenu .panel .bar:nth-child(4){grid-column:1;grid-row:4}
+  .equipmentMenu .panel .tips{grid-column:1;grid-row:5;margin:0;font-size:15px}
+  .equipmentMenu .panel .action{grid-column:2;grid-row:4/6;justify-self:start;font-size:21px;min-height:45px}
+  .equipmentMenu .panel .dim{grid-column:1/-1;grid-row:6;margin:0}
+  .equipmentMenu .panel>.toggle{grid-column:2;grid-row:1;justify-self:end;margin-right:52px}
+}
+
+.extraRoute{background:linear-gradient(90deg,#151d24ee,#1d153495),var(--pass) center/cover;border:1px solid #ffc66a7d;border-radius:7px;margin:.72em 0;padding:.65em .9em}
+.extraRoute p{font-size:.82em;margin:.25em 0}
+.extraRoute .links{justify-content:flex-start;gap:.6em;margin-top:.58em}
+.itineraryRow .bar{gap:.7em;flex-wrap:wrap}
+.itineraryRow .bar h3{margin-right:auto}
+.itineraryRow .bar .stars{font-size:1em}
+.itineraryRow .bar .toggle,.extraRoute .toggle{min-height:44px}
 </style>
 </head>
 <body>
@@ -516,9 +586,24 @@ function launchProblem(message) {
 </script>
 <script>
 const startTimer=setTimeout(()=>launchProblem('Still loading. Check your connection or try again.'),30000);
-function scriptFailed(){clearTimeout(startTimer);launchProblem('The game could not start. Check your connection and try again.');}
+// A browser can retain a failed script response while a release propagates.
+// Only retry a resource error. A slow but running bundle must never be started twice.
+let launchAttempts=0;
+function scriptFailed(){
+  if(launchAttempts>=2){
+    clearTimeout(startTimer);
+    launchProblem('The game could not start. Check your connection and try again.');
+    return;
+  }
+  const next=document.createElement('script');
+  const number=++launchAttempts;
+  next.src='./game.271f2ad9622136.js?retry='+Date.now()+'-'+number;
+  next.onerror=scriptFailed;
+  document.getElementById('loadingText').textContent='Reconnecting to the valley…';
+  setTimeout(()=>document.head.appendChild(next),number===1?200:1000);
+}
 </script>
-<script defer src="./game.5749ed29e5bcba.js" onerror="scriptFailed()"></script>
+<script defer src="./game.271f2ad9622136.js" onerror="scriptFailed()"></script>
 <!-- Font credits
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 
