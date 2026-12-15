@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#171813">
+<title>Wildtrace 2026 · Hunting Season</title>
+<base href="/game/wildtrace-26/">
+<meta name="description" content="Follow the herd through nine hunts across three landscapes. Play the season, practice or try a bonus challenge in your browser.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wildtrace 2026 · Hunting Season">
+<meta property="og:url" content="https://phoenixventurestudios.com/game/wildtrace-26/">
+<meta property="og:description" content="Follow the herd through nine hunts across three landscapes. Play the season, practice or try a bonus challenge in your browser.">
+<meta property="og:image" content="https://phoenixventurestudios.com/game/wildtrace-26/share.77a95b700c5a2e.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Wildtrace 2026. A whitetail buck at sunset in the mountains.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wildtrace 2026 · Hunting Season">
+<meta name="twitter:description" content="Follow the herd through nine hunts across three landscapes. Play the season, practice or try a bonus challenge in your browser.">
+<meta name="twitter:image" content="https://phoenixventurestudios.com/game/wildtrace-26/share.77a95b700c5a2e.jpg">
+<meta name="twitter:image:alt" content="Wildtrace 2026. A whitetail buck at sunset in the mountains.">
+<link rel="canonical" href="https://phoenixventurestudios.com/game/wildtrace-26/">
+<link rel="icon" href="./mark.11ea9ae1968f45.webp">
+<link rel="preload" as="image" href="./cover.f9539a53bf7f72.webp" fetchpriority="high">
+<style>#cover{background-image:url('./cover.f9539a53bf7f72.webp')}</style>
+<style>@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url('./anton.d0fa07ff63dd60.woff2') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url('./barlow-condensed.3787a5a4191716.woff2') format('woff2')}
+:root{--amber:#ffa000;--paper:#fff9ef;--ink:#100f0b;--edge:clamp(16px,3.6vmin,54px);--type:clamp(20px,3.8vmin,42px);color:var(--paper);background:#0b100e;font:700 18px Barlow,Impact,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+html,body,#game,.layer{inset:0;width:100%;height:100%;margin:0;position:absolute;overflow:hidden}
+#game{isolation:isolate}#screen{z-index:2;pointer-events:none}#field{cursor:none;touch-action:none}
+#cover{background-size:cover;background-position:63% 49%;pointer-events:none}
+[hidden]{display:none!important}
+button,input,a,.panel,.sheet,.journal-list{pointer-events:auto} 
+button,input{font:inherit;touch-action:manipulation;cursor:pointer}
+button{border:0;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.49em;letter-spacing:.015em;background:none;padding:0;white-space:nowrap;text-transform:uppercase;transition:transform .15s ease,color .15s,background-color .15s,filter .15s}
+button:focus-visible,input:focus-visible{outline:3px solid #ffe8a6;outline-offset:3px}
+button:disabled{cursor:default;color:#d6d9d577}
+button:active:not(:disabled){transform:scale(.97)}
+button svg,svg{width:1.1em;height:1.1em;flex:none;vertical-align:middle}
+button svg{filter:drop-shadow(0 1px 2px #0004)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,.big,.action,.loader,.clock,.score{font:400 1em/1.14 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.012em}
+.loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;font-size:clamp(28px,8vmin,84px);text-align:center;text-shadow:0 3px 12px #000;background:linear-gradient(#080b1099,#080b10d9)}
+.loader b{font-weight:400;color:var(--amber)}
+.loader span,.loader noscript{font:700 clamp(16px,3vmin,22px) Barlow,sans-serif;letter-spacing:.055em;max-width:30em}
+.loader progress{width:min(72vw,400px);height:6px;border:0;border-radius:4px;accent-color:var(--amber);overflow:hidden}
+.loader progress::-webkit-progress-bar{background:#fff3}
+.loader progress::-webkit-progress-value{background:var(--amber);transition:width .17s}
+#retryLoad,.demoTop .playNow{background:var(--amber);color:var(--ink);border:0;font:700 clamp(17px,3vmin,26px) Barlow,sans-serif;min-height:44px;padding:.48em .9em;border-radius:3px}
+.title{position:absolute;left:5.9%;top:46.8%;width:min(36.7vw,68vh);transform:translateY(-50%);text-align:center;filter:drop-shadow(0 4px 9px #09070688);animation:reveal .45s ease-out}
+.title h1{font-size:min(8.75vw,16.2vh);letter-spacing:.001em;white-space:nowrap;line-height:1.11}
+.title img{display:block;margin:0 auto .7vh;width:45%;height:auto;filter:drop-shadow(0 2px 2px #0005)}
+.rule{height:2px;width:53%;background:var(--paper);margin:clamp(15px,5.5vh,8vw) auto;box-shadow:0 1px 4px #0b0804aa}
+.action{background:linear-gradient(115deg,#ffae08 0%,#ff9800 68%,#f89500 100%);color:var(--ink);font-size:clamp(23px,4.25vmin,46px);min-height:1.98em;min-width:7.35em;justify-content:space-between;padding:.29em .67em .32em .63em;gap:.85em;clip-path:polygon(0 0,96% 0,100% 16%,100% 69%,93% 100%,0 100%);text-shadow:none;letter-spacing:.012em;border-radius:3px}
+.action svg{filter:none;width:1.05em;height:1.05em}
+.title .action{width:90%;font-size:min(4.03vw,7.45vh);min-width:0;min-height:1.85em;padding:.26em .69em .27em .64em;gap:.4em}
+.title-foot{display:flex;align-items:center;justify-content:space-between;margin:4.9vh auto 0;width:91%;font-size:min(3.13vw,5.74vh);text-shadow:0 2px 5px black}
+.title-foot button{min-height:1.52em}
+.title-foot i{width:2px;height:1.27em;background:#fff9efbd}
+.title-foot svg{width:1.26em;height:1.26em}
+.utility{position:absolute;top:calc(var(--edge)*.8 + env(safe-area-inset-top));right:calc(var(--edge) + env(safe-area-inset-right));display:flex;align-items:center;gap:.5em;font-size:clamp(20px,4.7vmin,48px)}
+.square{background:#080e11b0;border:1px solid #fff2;border-radius:5px;min-width:40px;min-height:40px;width:1.72em;height:1.72em;display:inline-flex;align-items:center;justify-content:center}
+.utility button{width:1.5em;height:1.5em;min-height:38px;min-width:38px;filter:drop-shadow(0 1px 5px #000b)}
+.utility svg{height:1.33em;width:1.33em}
+.notice{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#090b0dd9;white-space:nowrap;padding:.55em 1em;font-size:clamp(17px,2.8vmin,30px);letter-spacing:.02em;pointer-events:none;z-index:5}
+.notice:empty{display:none}
+.hud{font-size:var(--type);text-shadow:0 2px 4px #000,0 1px 16px #000b;position:absolute;inset:0;font-variant-numeric:tabular-nums}
+.hud::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#01040652,transparent 21%,transparent 75%,#02040478)}
+.hud button{text-shadow:inherit}
+.objective{position:absolute;left:calc(var(--edge) + env(safe-area-inset-left));top:calc(.8 * var(--edge) + env(safe-area-inset-top));font-size:1.15em;line-height:1.17}
+.objective b{display:block;text-transform:uppercase;letter-spacing:.014em}
+.objective div{margin-top:.18em;display:flex;align-items:center;gap:.36em}
+.objective small{display:block;color:#ffbd4b;font-size:.67em;text-transform:uppercase;letter-spacing:.05em;margin-top:.37em}
+.clock{position:absolute;top:calc(var(--edge)*.74 + env(safe-area-inset-top));left:50%;transform:translateX(-50%);color:var(--amber);font-size:1.45em;letter-spacing:.03em;text-shadow:0 2px 8px #130900,0 0 17px #000d}
+.clock.urgent{color:#ff634e}
+#pause{position:absolute;right:calc(var(--edge) + env(safe-area-inset-right));top:calc(var(--edge)*.75 + env(safe-area-inset-top));font-size:1.12em}
+.hudfoot{position:absolute;display:flex;align-items:center;gap:.4em;bottom:calc(var(--edge) + env(safe-area-inset-bottom))}
+.left{left:calc(var(--edge) + env(safe-area-inset-left))}.right{right:calc(var(--edge) + env(safe-area-inset-right))}
+#scope{background:#111516bf;border-radius:5px;border:1px solid #fff5;font-size:.9em;min-height:44px;padding:.5em .7em}
+#scope.on{color:#ffc05b;border-color:#ffae31}
+#scope svg{width:1.35em;height:1.35em}
+.ammo{gap:.45em;position:relative;min-height:44px;font-size:1.16em;padding:.1em .16em}
+.ammo svg:last-child{font-size:.8em;opacity:.86}
+.ammo strong{font-weight:700;white-space:nowrap}
+#ammo i{position:absolute;bottom:-2px;left:0;height:3px;background:var(--amber)}
+.help{position:absolute;left:50%;bottom:calc(var(--edge) + env(safe-area-inset-bottom) + 2px);transform:translateX(-50%);font-size:clamp(16px,2.6vmin,29px);white-space:nowrap;text-align:center;transition:opacity .35s;line-height:1.24;padding:.43em .93em;background:#0b1015a3;border-radius:3px}
+.hide{opacity:0}
+#fire{display:none;width:3.15em;height:3.15em;border-radius:100%;background:#0a0d10a8;border:2px solid #fff9;align-items:center;justify-content:center;font-size:clamp(21px,4.4vmin,41px)}
+#fire svg{width:2em;height:2em}
+.banner{position:absolute;top:23%;left:50%;transform:translateX(-50%);background:#0d1014cf;padding:.35em .88em;text-align:center;color:#ffc051;text-transform:uppercase;font-size:1em;white-space:nowrap}
+.mult{display:block;font-size:.78em;text-align:center;position:absolute;left:50%;bottom:9%;transform:translateX(-50%);color:#fff}
+.shade{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(12px,4.3vmin,70px) max(5vw,env(safe-area-inset-right));background:#050908ac;backdrop-filter:blur(6px);pointer-events:auto;animation:reveal .22s ease-out}
+.panel{max-height:100%;width:min(92vw,650px);min-height:0;overflow:auto;scrollbar-color:#ffb13366 transparent;padding:2px 8px 12px}
+.panel h2,.finish h2{font-size:clamp(35px,9vmin,104px);text-shadow:0 3px 12px #0006}
+.panel h3,.sheet h3{font-size:1.26em;line-height:1.1;text-transform:uppercase}
+.panel>header,.sheet>header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2vmin}
+.panel header .square,.sheet header .square{font-size:clamp(21px,3.9vmin,34px)}
+.panel,.sheet{font-size:clamp(18px,3.2vmin,31px)}
+.dim,.panel small{font-size:.79em;font-weight:700;color:#dfdfd7}
+.panel small{display:block;margin-top:.18em;line-height:1.25;text-transform:none;letter-spacing:.01em;white-space:normal}
+.sheet{width:min(920px,92vw);max-height:100%;min-height:0;display:flex;flex-direction:column;padding:4px}
+.sheet h2{font-size:clamp(34px,7.25vmin,82px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.5em;padding:.55em 0;border-top:1px solid #fff4}
+.bar button{min-height:40px;min-width:53px;gap:.3em}
+.bar input{accent-color:var(--amber);width:35%}
+.toggle{font-size:.83em;line-height:1;color:#ccc;border:1px solid #bbb7;border-radius:4px;padding:.4em .68em}
+.toggle.on{color:var(--amber);border-color:#ffb433bc;background:#170d0277}
+.tips{margin:.6em 0;color:#efeadd;font-size:.85em;line-height:1.38}
+.choices{display:flex;flex-direction:column;gap:.4em;margin:.55em 0}
+.choice{background:#080d10bd;padding:.56em .68em;border:1px solid #fff4;border-left:4px solid #fff5;justify-content:space-between;min-height:2.9em}
+.choice.active{border-color:#ffa000a1;border-left-color:var(--amber);color:var(--amber);background:#241907bd}
+.choice:disabled{color:#ddd}
+.choice>div{text-align:left}
+.choice .meta{display:flex;align-items:center;gap:.5em}
+.choice .meta svg{color:var(--amber)}
+.journal-list{overflow:auto;min-height:0;padding-right:5px;scrollbar-color:#ffa00088 transparent}
+.journal-list button{width:100%;display:grid;grid-template-columns:1.55em 1fr minmax(3.3em,auto) 3.5em;gap:.53em;text-align:left;border-top:1px solid #fff3;padding:.35em .3em;min-height:2em}
+.journal-list .row-title{overflow-wrap:anywhere;white-space:normal}
+.journal-list button.current{background:#ffac1e2b;color:var(--amber)}
+.journal-list button:disabled{color:#fff8}
+.journal-list .region{height:2.18em;margin:.22em 0 .08em;display:flex;align-items:center;background-size:cover;background-position:center 47%;text-shadow:0 1px 4px #000;text-transform:uppercase;font-size:.96em;padding-left:.5em;letter-spacing:.035em}
+.row-title small{display:block;font-size:.67em;text-transform:none;color:#ddd}
+.journal-list button:disabled small{color:#bcb9b4}
+.meta,.journal-list .num,.amber{color:#ffb024}
+.stars{display:inline-flex;align-items:center;gap:.12em;color:#fff4;justify-content:center}
+.stars .gold{color:var(--amber)}
+.stars svg{width:.92em;height:.92em}
+.finish{position:absolute;inset:0;pointer-events:auto;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(10px,2.5vmin,30px);font-size:clamp(20px,4vmin,42px);text-align:center;background:linear-gradient(#0b11187d,#0c1219ac,#0e0e0f8c);text-shadow:0 2px 8px #000b;animation:reveal .34s ease-out}
+.finish h2{font-size:min(10.4vmin,11vw);line-height:1.2}
+.finish .stars{font-size:1.84em;gap:.23em;filter:drop-shadow(0 2px 3px #0007)}
+.finish .stars::before,.finish .stars::after{content:'';height:2px;width:1.85em;background:#fff;margin:0 .11em}
+.score{display:flex;gap:.42em;align-items:center;font-size:1.76em}
+.finish .action{font-size:1.6em;margin-top:.28em}
+.sub{line-height:1.19;font-size:.86em;max-width:min(90%,35em)}
+.links{display:flex;gap:1.5em;justify-content:center;align-items:center;font-size:.9em}
+.links button{min-height:40px;text-shadow:0 1px 8px black}
+.finish .links{margin-top:.03em}
+.pause{display:flex;align-items:center;flex-direction:column;text-align:center;gap:.8em}
+.pause h3{color:#ffb347}
+.pause .tips{margin:0;max-width:28em}
+.pause .links{flex-wrap:wrap;gap:.9em}
+button:focus:not(:focus-visible){outline:0}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@media(hover:hover){
+  button:not(:disabled):hover{color:var(--amber)}
+  button.action:hover{color:#080806;filter:brightness(1.12);transform:translateY(-2px)}
+  .journal-list button:not(:disabled):hover,.choice:not(:disabled):hover{background:#332404bd}
+}
+@media(pointer:coarse),(max-width:760px),(max-height:540px){
+  #fire{display:inline-flex}
+  .hudfoot.right{flex-direction:column;gap:.05em;bottom:calc(9px + env(safe-area-inset-bottom))}
+  .hudfoot.right .ammo{font-size:.95em}
+  .hudfoot.left{flex-wrap:wrap;max-width:32vw}
+  .hudfoot .square{min-width:38px;min-height:38px}
+  .hudfoot.left .square{font-size:17px}
+  .hudfoot.left #scope{order:3}
+  .southpaw .hudfoot.right{left:calc(var(--edge) + env(safe-area-inset-left));right:auto}
+  .southpaw .hudfoot.left{left:auto;right:calc(var(--edge) + env(safe-area-inset-right))}
+  .help{max-width:44vw;white-space:normal;font-size:16px}
+}
+@media(max-aspect-ratio:1/1){
+  #cover{background-position:78% 42%}
+  .title{width:min(78vw,44vh);left:50%;top:auto;bottom:calc(6vh + env(safe-area-inset-bottom));transform:translateX(-50%);filter:drop-shadow(0 3px 10px #060504bb)}
+  .title img{width:32%}
+  .title h1{font-size:min(18.8vw,10.8vh)}
+  .title .rule{margin:2.55vh auto}
+  .title .action{font-size:min(8.49vw,5vh)}
+  .title-foot{margin-top:2.45vh;font-size:min(6.65vw,3.7vh)}
+  #cover::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 26%,#100d0a50 45%,#080705df)}
+  .clock{top:calc(5.4em + env(safe-area-inset-top));font-size:1.12em}
+  .objective{font-size:1em}
+  .banner{top:25%;font-size:.85em}
+  .hudfoot.left{gap:.2em;max-width:32vw}
+  .help{font-size:16px;bottom:calc(24% + env(safe-area-inset-bottom));max-width:92%;width:max-content}
+  .mult{bottom:30%}
+  .journal-list button{font-size:.93em;grid-template-columns:1.1em 1fr auto 3em;gap:.35em}
+  .choice{padding:.6em .48em;white-space:normal}
+  .choice .meta{font-size:.84em;white-space:nowrap}
+  .finish h2{font-size:11.5vw}
+  .finish{gap:4vmin}
+  .finish .action{font-size:7vw}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+  .finish{gap:2.2vh}.finish h2{font-size:10vh}.score{font-size:7.5vh}.finish .action{font-size:6.5vh}
+  .finish .stars{font-size:8vh}.links button{min-height:36px}
+  .pause{gap:.52em}.pause h2{font-size:9vh}
+  .bar{padding:.32em 0}.bar button{min-height:34px}
+  .help{bottom:12px}.objective{font-size:.96em}.clock{font-size:1.26em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Live walkthrough, shop and controls */
+.wallet{display:inline-flex;align-items:center;padding:.22em .54em;color:#ffb529;gap:.27em;background:#130f0cba;border:1px solid #ffbd5844;border-radius:4px;font-size:clamp(19px,3.35vmin,36px);font-variant-numeric:tabular-nums}
+.wallet svg{width:.8em;height:.8em}
+.sidegames{display:flex;align-items:center;justify-content:space-between;width:90%;margin:2.2vh auto 0;border-top:1px solid #ffffff77;padding-top:1.6vh;font-size:min(2.42vw,4.1vh);text-shadow:0 2px 6px #000}
+.sidegames button{min-height:34px}
+.sidegames svg{color:#ffb325}
+.title{top:49.6%}
+.title-foot{margin-top:3.25vh}
+.rule{margin:4.15vh auto}
+.rack{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;padding:.26em 0 .6em}
+.rifle{border:1px solid #fff4;display:flex;flex-direction:column;overflow:hidden;background:#1b1e20ab;gap:.1em;padding-bottom:.36em}
+.rifle.active{border-color:#ffae00;color:#ffb327;background:#422b0cbb}
+.rifle strong{font-size:.9em}
+.rifle small{font-size:.78em}
+.thumb{width:100%;height:clamp(52px,14vh,137px);background-size:95% auto;background-repeat:no-repeat;background-position:120% top;margin:6px auto}
+.spec{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:0 0 .72em}
+.purchase{padding:.53em .75em;background:var(--amber);color:#120f0a;font-size:.92em;border-radius:3px}
+.purchase:not(:disabled):hover{color:#111;background:#ffc135}
+.purchase:disabled{background:#212327bb;color:#dedad3}
+.earned{color:#ffbf46}
+.finish-links{font-size:.78em;gap:1.25em;flex-wrap:wrap}
+.points{color:#ffbd4c;font-size:.87em;text-align:center;position:absolute;top:calc(var(--edge) + 2.05em + env(safe-area-inset-top));width:100%}
+.demo{position:absolute;inset:0;background:linear-gradient(#0007,transparent 25%,transparent 72%,#0009);text-shadow:0 1px 5px #0009}
+.demoTop{position:absolute;top:calc(var(--edge) + env(safe-area-inset-top));left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;font-size:clamp(21px,4.85vmin,56px)}
+.demoTop>div{font:400 1em Anton,sans-serif;display:flex;align-items:center;gap:.32em;text-transform:uppercase}
+.demoTop small{border-left:1px solid #fff8;font:700 .6em Barlow,sans-serif;padding-left:.64em;letter-spacing:.08em}
+.demoTop img{width:1.9em}
+.skip{background:#0b1015bb;border:1px solid #fff9;padding:.52em .85em;min-height:40px;border-radius:3px;font-size:max(16px,.6em);flex-direction:row-reverse}
+.lesson{position:absolute;left:50%;bottom:max(8%,env(safe-area-inset-bottom));transform:translateX(-50%);background:#0a0e12eb;border-radius:4px;font-size:clamp(20px,4.4vmin,54px);width:max-content;min-width:min(13.3em,90%);max-width:94%;overflow:hidden}
+#tutorial{display:flex;gap:.55em;align-items:center;justify-content:center;text-shadow:none;padding:.64em 1.05em}
+kbd{font:700 1em Barlow,sans-serif;text-transform:uppercase;white-space:pre;letter-spacing:.035em;color:#1d1607;background:#ffad1f;padding:.12em .43em;border-radius:3px;text-shadow:none;box-shadow:0 2px 0 #b36803}
+.demoTrack{height:4px;background:#fff2}.demoTrack b{display:block;width:100%;height:100%;background:var(--amber);transform-origin:left center}
+.keyguide{position:absolute;bottom:calc(var(--edge) + env(safe-area-inset-bottom) + 4px);left:50%;transform:translateX(-50%);gap:.3em 1.05em;display:flex;flex-wrap:wrap;width:max-content;max-width:51vw;align-items:center;justify-content:center;padding:.55em .9em .65em;background:#101214bc;border-radius:4px;font-size:clamp(15px,1.44vw,23px)}
+.keyguide kbd{background:#fffbf1;box-shadow:0 2px 0 #918d80;font-size:.84em}
+.keyguide span{white-space:nowrap;line-height:1.5}
+.hud .step{display:none}
+.help{bottom:calc(var(--edge) + 11vmin);font-size:clamp(15px,2.4vmin,24px)}
+.mult{bottom:17%}
+@media(max-width:1100px){
+  .keyguide{max-width:43vw;gap:.18em .68em;font-size:15px}
+}
+@media(max-width:760px),(pointer:coarse),(max-height:540px){
+  .keyguide{display:none}
+  .help{bottom:calc(var(--edge) + 4px)}
+  .hud .step{display:inline-flex;width:40px;height:40px;justify-content:center;align-items:center;font-size:0;background:#0c1014c9;border:1px solid #fff7;border-radius:50%}
+  .step:after{content:"";width:10px;height:10px;transform:rotate(45deg);border-left:2px solid white;border-bottom:2px solid white}
+  .step+.step:after{transform:rotate(225deg)}
+  .hudfoot.left{width:108px;max-width:32vw;justify-content:flex-start}
+  #scope{width:100%}
+  .hudfoot .square{width:40px}
+  .finish-links{font-size:clamp(15px,3.3vh,20px)}
+}
+@media(max-aspect-ratio:1/1){
+  .title{top:auto}
+  .sidegames{font-size:min(5.57vw,3vh);margin-top:1.4vh}
+  .rule{margin:1.9vh auto}
+  .title-foot{margin-top:1.6vh}
+  .help{bottom:23%}
+  .clock{top:calc(var(--edge) + env(safe-area-inset-top) + 4.3em)}
+  .points{top:calc(var(--edge) + env(safe-area-inset-top) + 7.4em)}
+  .mult{bottom:26%}
+  .finish-links{max-width:92%;gap:.3em 1em}
+  .thumb{height:14vw}
+}
+@media(max-height:500px){
+  .thumb{height:14vh}
+  .title .rule{margin:3.1vh auto}.sidegames{margin-top:1.4vh;padding-top:.9vh}
+  .finish{gap:1.5vh}.finish .sub{font-size:4.2vh}
+  .finish .stars{font-size:7vh}.finish h2{font-size:9vh}
+}
+
+.demoTop nav{display:flex;align-items:center;gap:.45em}
+#demoSound{width:42px;height:42px;font-size:19px}
+#coverHint{color:#ffcf80}
+@media(max-width:510px){.demoTop small{display:none}.demoTop nav{gap:6px}.skip{padding:.45em .54em}.demoTop img{width:1.5em}}
+@media(max-width:365px){.demoTop img{display:none}.demoTop{font-size:19px}}
+@media(min-width:1101px){.keyguide{font-size:clamp(15px,1.29vw,22px);gap:.2em .85em}}
+
+
+#huntSound{position:absolute;top:calc(var(--edge)*.75 + env(safe-area-inset-top));right:calc(var(--edge) + env(safe-area-inset-right) + max(40px,1.72em) + 9px);font-size:1.12em}
+#pauseSound{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));font-size:20px}
+#huntSound[aria-label="Mute sound"],#demoSound[aria-label="Mute sound"]{color:#ffb239}
+@media(max-width:480px){#huntSound{min-width:36px;min-height:38px;right:calc(var(--edge) + env(safe-area-inset-right) + 44px)}}
+
+
+.notice{max-width:94vw;white-space:normal;width:max-content;text-align:center}
+@media(max-height:400px){.finish .links{font-size:min(4vh,17px)}}
+
+.rule{position:relative;display:flex;align-items:center;justify-content:center;background:none;box-shadow:none;gap:.55em;font-size:clamp(14px,3.4vmin,37px);color:#ffb329;letter-spacing:.23em;text-shadow:0 1px 6px #180d03}
+.rule::before,.rule::after{content:'';flex:1;height:2px;background:#fff4cecf}
+.rule span{padding-left:.23em}
+.banner{max-width:96vw;white-space:normal;width:max-content}
+@media(max-width:550px){.objective{font-size:clamp(15px,4.6vw,21px)}.clock{font-size:1.1em}}
+.observe{position:absolute;top:14%;left:50%;transform:translateX(-50%);font-size:.69em;text-transform:uppercase;letter-spacing:.09em;line-height:1.7;color:#ffdf9b;text-align:center}
+.observe i{display:block;background:var(--amber);width:7em;height:3px;transform-origin:left}
+.cinema{position:absolute;inset:0;box-shadow:inset 0 3.6vh #080805,inset 0 -3.6vh #080805;animation:reveal .47s ease-out}
+.cinema .skip{position:absolute;right:var(--edge);bottom:calc(var(--edge) + 3.8vh);font-size:clamp(14px,2.2vmin,22px);opacity:0;animation:reveal .28s .69s forwards}
+@keyframes goldRise{from{opacity:0;transform:translateY(6px) scale(.74)}70%{transform:scale(1.09)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+  .finish .gold{animation:goldRise .33s .05s both}
+  .finish .gold:nth-child(2){animation-delay:.18s}.finish .gold:nth-child(3){animation-delay:.31s}
+  .earned{animation:reveal .62s .26s both}
+}
+@media(max-aspect-ratio:1/1){.observe{top:25%}.banner{max-width:90%}}
+@media(max-width:440px){.demoTop{font-size:18px}.demoTop img{display:none}.demoTop .skip{font-size:15px}.demoTop>div{white-space:nowrap}}
+
+/* Mode selection, composure and the temporary Focus action. */
+.utility .modeChoice{width:auto;min-height:38px;height:auto;background:#101415c4;font-size:clamp(17px,2.58vmin,29px);padding:.35em .6em;color:#fff7ed;border-radius:4px;border:1px solid #ffffff38}
+.utility .modeChoice svg{width:.82em;height:.82em;color:#ffb72a}
+.choice.chosen{color:#ffc253;border-color:#ffa300;background:#422900aa}
+.badge{font-size:.61em;color:#ffc472;text-transform:uppercase;font-style:normal;margin-right:.45em}
+.fieldMeters{position:absolute;right:calc(var(--edge) + env(safe-area-inset-right));top:calc(.75 * var(--edge) + env(safe-area-inset-top) + max(49px,2.32em));display:flex;align-items:stretch;gap:.28em;flex-direction:column;width:clamp(97px,16.5vmin,171px)}
+.focusButton,.alarmMeter{background:#0a100fbb;border:1px solid #fff3;border-radius:4px;overflow:hidden;padding:.44em .37em .54em;text-align:center;position:relative;font-size:clamp(15px,2.4vmin,28px);letter-spacing:.035em;text-transform:uppercase;line-height:1.15}
+.focusButton{min-height:39px;color:#c9fff8}
+.focusButton i,.alarmMeter i{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;background:#6be9dc}
+.focusButton[aria-pressed=true]{background:#094541e6;border-color:#50ebd3}
+.alarmMeter{font-size:clamp(14px,2.1vmin,26px);padding:.35em .28em .48em;color:#fff0ca}
+.alarmMeter i{background:#ffad24}
+.alarmMeter.hot{background:#551d16dd;color:#ffe4cb}
+.alarmMeter.hot i{background:#ff6b47}
+@media(max-width:600px),(max-height:540px){
+  .fieldMeters{width:88px;top:calc(var(--edge) + env(safe-area-inset-top) + 45px)}
+  .focusButton{min-height:36px}.alarmMeter{font-size:13px}
+  .utility .modeChoice{font-size:15px}.utility{gap:.39em}
+  .badge{display:none}.hud .banner{max-width:73vw}
+}
+@media(max-aspect-ratio:1/1){
+  .fieldMeters{width:83px}.help{max-width:86vw}
+  .observe{top:calc(50% - 56vw)}
+}
+@media(max-height:450px) and (min-aspect-ratio:1/1){
+  .fieldMeters{width:92px}
+  .hud .help{width:max-content;max-width:48vw;font-size:14px}
+  .hud .banner{max-width:55vw}.hud .observe{top:16%;font-size:14px}
+  .finish .sub{font-size:min(4.1vh,18px);max-width:94vw}
+}
+
+.objective .bonusGoal{color:#ffe0a5;font-size:.59em;letter-spacing:.026em;text-transform:none}
+@media(max-width:550px),(max-height:480px){.objective .bonusGoal{display:none}}
+.alarmMeter small{display:block;color:#fbe6bc;font-size:.83em;letter-spacing:.04em;line-height:1.25}
+.alarmMeter small:empty{display:none}
+@media(max-height:440px){.alarmMeter{padding:.2em .26em .38em}.alarmMeter small{font-size:11px}}
+@media(max-width:600px){
+  .demoTop{font-size:19px}
+  .demoTop small,.demoTop img,.demoTop .playNow svg{display:none}
+  .demoTop .playNow,.demoTop .skip{font-size:16px;padding:.48em .65em;min-height:44px}
+}
+@media(max-width:384px){
+  .demoTop>div{font-size:17px}
+  .demoTop>div span{display:none}
+  .demoTop .playNow,.demoTop .skip{font-size:15px;padding:.4em .45em}
+  .demoTop nav{gap:4px}
+}
+.objective .bonusGoal.missed{color:#d9d4c9}
+</style>
+</head>
+<body>
+<main id="game">
+ <div id="cover" class="layer"></div>
+ <canvas class="layer" id="field" aria-label="Hunt view" hidden></canvas>
+ <div id="screen" class="layer">
+  <div class="loader" id="launch">
+   <div>Wildtrace <b>2026</b></div>
+   <progress id="progress" aria-label="Loading the valley"></progress>
+   <span role="status" id="loadingText">Preparing the valley…</span>
+   <button id="retryLoad" hidden>Try again</button>
+   <noscript>Enable JavaScript to play.</noscript>
+  </div>
+ </div>
+ <div class="notice" id="notice" role="status"></div>
+</main>
+<script>
+'use strict';
+function launchProblem(message) {
+  const retry=document.getElementById('retryLoad');
+  if(!retry)return;
+  document.getElementById('loadingText').textContent=message;
+  retry.hidden=false;
+  retry.onclick=()=>location.reload();
+}
+</script>
+<script>
+const startTimer=setTimeout(()=>launchProblem('Still loading. Check your connection or try again.'),30000);
+function scriptFailed(){clearTimeout(startTimer);launchProblem('The game could not start. Check your connection and try again.');}
+</script>
+<script defer src="./game.f91bde5344b38d.js" onerror="scriptFailed()"></script>
+<!-- Font credits
+Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body>
+</html>
