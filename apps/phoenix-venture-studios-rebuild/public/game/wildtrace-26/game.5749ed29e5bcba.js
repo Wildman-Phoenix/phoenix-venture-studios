@@ -2270,6 +2270,10 @@ function play(){
   updateHUD();frameAt=performance.now();
 }
 function updateText(node,t){if(node.textContent!==t)node.textContent=t;}
+function sightingHint(){
+  if(game.index!==0||game.started||game.spotted||scene.scope||game.age>=12)return '';
+  return mobile()?'Tap Scope for a sighting bonus':'Shift · Scope for a sighting bonus';
+}
 function updateHUD(){
   const gameTime=game.index===0?'':game.practice?'∞':clockText(game.time);
   updateText(hud.time,gameTime);hud.time.classList.toggle('urgent',!game.untimed&&game.time<10);
@@ -2329,7 +2333,7 @@ function updateHUD(){
     hideBuck&&game.alarm<=0?(mobile()?'Tap a side arrow to find the buck':scene.pan>.5?'Press ← to step left':'Press → to see past the tree'):
     blocked?(mobile()?'Cover · Use the pad to step aside':'Cover · Step with ← or →'):
     scanning?(zoom?'Follow the '+goalName()+' until the ring fills':mobile()?'Tap Scope to identify':'Shift · Identify the '+goalName()):
-    game.scanTime&&recognized?(mobile()?'Identified · Tap Fire':'Identified · Click or Space'):scene.track?(mobile()?'Tracking · Tap fire':'Tracking · Space to fire'):game.index===0&&!game.started&&!zoom&&game.age<12?(mobile()?'Tap Scope for a sighting bonus':'Shift · Scope for a sighting bonus'):'');
+    game.scanTime&&recognized?(mobile()?'Identified · Tap Fire':'Identified · Click or Space'):scene.track?(mobile()?'Tracking · Tap fire':'Tracking · Space to fire'):sightingHint());
   updateText(hud.coverHint,(zoom?scene.magnify.toFixed(1)+'×  ·  ':'')+hint);
   show(hud.coverHint,!!hint&&callUntil<=game.age);show(hud.mult,!hint);
   if(game.story)updateText(hud.hint,game.guided&&save.assist?(mobile()?'Tap a buck to track':'T · Track a visible buck'):game.guided?'Guided · Extra time':game.breakTime&&game.age<3?'First shot starts the escape countdown':mobile()?'Tap Focus for slow motion':'F · Slow motion');
