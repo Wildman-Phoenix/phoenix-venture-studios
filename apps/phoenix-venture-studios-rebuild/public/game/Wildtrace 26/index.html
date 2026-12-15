@@ -597,13 +597,13 @@ function scriptFailed(){
   }
   const next=document.createElement('script');
   const number=++launchAttempts;
-  next.src='./game.271f2ad9622136.js?retry='+Date.now()+'-'+number;
+  next.src='./game.9aad775f08262f.js?retry='+Date.now()+'-'+number;
   next.onerror=scriptFailed;
   document.getElementById('loadingText').textContent='Reconnecting to the valley…';
   setTimeout(()=>document.head.appendChild(next),number===1?200:1000);
 }
 </script>
-<script defer src="./game.271f2ad9622136.js?launch=2" onerror="scriptFailed()"></script>
+<script defer src="./game.9aad775f08262f.js?launch=2" onerror="scriptFailed()"></script>
 <!-- Font credits
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 
