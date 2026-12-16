@@ -471,6 +471,7 @@ kbd{font:700 1em Barlow,sans-serif;text-transform:uppercase;white-space:pre;lett
   .handheld .bonusMenu .panel>.bar:first-of-type{margin-right:48px;border:0}
   .handheld .bonusMenu .choices{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:8px}
   .handheld .bonusMenu .choice{align-items:flex-start;flex-direction:column;position:relative;padding:.65em .6em;gap:0;border:1px solid #fff4;border-top:3px solid #fca527}
+  .handheld .bonusMenu .choices:has([data-do=ford-walk]){grid-template-columns:repeat(4,minmax(0,1fr))}
   .handheld .bonusMenu .choice:disabled{border-color:#fff3}
   .handheld .bonusMenu .choice svg{position:absolute;right:8px;top:10px;color:#ffb528}
   .handheld .bonusMenu .choice small{margin-top:5px;font-size:15px}
@@ -492,7 +493,7 @@ kbd{font:700 1em Barlow,sans-serif;text-transform:uppercase;white-space:pre;lett
 .handheld .hud .objective .bonusGoal{display:block;color:#ffe2a6;font-size:clamp(12px,3.35vmin,16px);line-height:1.08;margin-top:3px;letter-spacing:0;text-shadow:0 1px 4px #000,0 1px 8px #000}
 .handheld .hud .objective .bonusGoal.missed{color:#f3e3cc}
 .focusButton.costsStar{border-color:#ffc570;color:#ffe3b6}
-.focusButton.costsStar::before{content:'★ ';color:#ffbe55;font-size:.87em;margin-right:.24em}
+.focusButton.costsStar{letter-spacing:0}
 #pad:not(.lateral) .step{border-radius:50%;clip-path:circle(50%)}
 @container (max-width:359px) and (orientation:portrait){
   .handheld .hud .clock{top:calc(var(--safe-top) + 116px)}
@@ -502,6 +503,73 @@ kbd{font:700 1em Barlow,sans-serif;text-transform:uppercase;white-space:pre;lett
   .handheld .hud .objective{max-width:39cqw}
   .handheld .hud .banner{top:32%}
 }
+
+/* Two independent thumb zones. The action buttons sit inside the sticks
+   in landscape and move up and between them on short, narrow displays. */
+#aimPad,#pad span b{display:none}
+.rotatable .lesson #rotate{width:100%;gap:7px;min-height:44px;font-size:17px;border-radius:0;background:#131c19e6;color:#ffca70;border-bottom:1px solid #ffffff3d}
+.rotatable #rotate:after{content:'Rotate';font-size:15px}
+.turned #rotate:after{content:'Upright'}
+.rotatable .utility #rotate{width:auto;padding:0 8px;gap:5px;color:#ffd38c}
+.rotatable .hud #rotate{flex-direction:column;gap:0;line-height:1}
+.rotatable .hud #rotate:after{font-size:11px}
+.handheld .twins{--stick:clamp(104px,min(32vmin,31cqw),148px)}
+.handheld .twins .hudfoot{width:var(--stick);--pad:var(--stick)}
+.handheld .twins #pad,.handheld .twins #aimPad{width:var(--stick);height:var(--stick)}
+.handheld .twins #pad.lateral{height:65px}
+.handheld .twins #aimPad{display:grid;place-items:center;position:relative;pointer-events:auto;touch-action:none;border-radius:50%;border:1px solid #ffdc9bbb;box-shadow:0 3px 14px #0006,inset 0 0 0 4px #08120f55;background:radial-gradient(circle,#11191488 0 38%,#ffe8cb55 39% 40%,#15191499 41% 100%)}
+#aimPad:before,#aimPad:after{content:'';position:absolute;width:82%;height:2px;background:#ffe4a8c9;pointer-events:none}
+#aimPad:after{transform:rotate(90deg)}
+#aimPad span{position:relative;z-index:1;transform:translate(var(--thumb-x,0),var(--thumb-y,0));border:1px solid #ffda99;border-radius:50%;background:#47321bf7;box-shadow:0 3px 10px #08070788}
+.handheld .twins #pad span,.handheld .twins #aimPad span{display:grid;place-items:center;pointer-events:none;width:38%;aspect-ratio:1}
+.handheld .twins #pad span{background:#19201fe6}
+.handheld .twins #pad span b,.handheld .twins #aimPad span b{display:block;color:#fff6de;text-transform:uppercase;font-size:clamp(13px,3.5vmin,16px);letter-spacing:.025em}
+#aimPad:active span,.handheld .twins #pad:active span{background:#af580d;border-color:#ffca6c}
+.handheld .twins #fire,.handheld .twins #ammo{position:absolute;right:calc(100% + 10px);bottom:0}
+.handheld .twins #fire{right:calc(100% + 20px);bottom:50px}
+.handheld .twins #ammo{width:90px}
+.handheld .twins.southpaw #ammo,.handheld .twins.southpaw #fire{right:auto;left:calc(100% + 10px)}
+.handheld .twins.southpaw #fire{left:calc(100% + 20px)}
+.handheld .twins .hud .help,.handheld .twins .mult{left:calc(50% + (var(--safe-left) - var(--safe-right)) / 2);max-width:calc(100cqw - 2 * var(--stick) - 251px - var(--safe-left) - var(--safe-right));font-size:15px}
+@container (orientation:portrait){
+  .handheld .twins .optics,.handheld .twins.southpaw .optics{bottom:51px;left:calc(50cqw - var(--edge) - var(--safe-left));right:auto;transform:translateX(-50%);width:clamp(80px,24cqw,94px)}
+  .handheld .twins.southpaw .optics{left:auto;right:calc(50cqw - var(--edge) - var(--safe-right));transform:translateX(50%)}
+  .handheld .twins #scope{font-size:15px;padding:0;gap:4px}
+  .handheld .twins #ammo,.handheld .twins.southpaw #ammo{right:calc(50cqw - var(--edge) - var(--safe-right));left:auto;transform:translateX(50%);width:clamp(80px,24cqw,94px)}
+  .handheld .twins.southpaw #ammo{right:auto;left:calc(50cqw - var(--edge) - var(--safe-left));transform:translateX(-50%)}
+  .handheld .twins #fire,.handheld .twins.southpaw #fire{bottom:calc(100% + 9px);left:50%;right:auto;transform:translateX(-50%)}
+  .handheld .twins .hud .help,.handheld .twins .mult{max-width:90%;bottom:calc(var(--pad-edge) + var(--stick) + clamp(66px,18vmin,92px) + 16px)}
+}
+
+@container (max-width:359px){
+  .rotatable .utility #rotate{gap:2px;padding:0 5px;font-size:16px}
+  .rotatable .utility #rotate:after{font-size:13px}
+  .handheld .twins #ammo,.handheld .twins #scope{width:76px;font-size:14px;padding:0 3px}
+  .handheld .twins #pad,.handheld .twins .hudfoot{--stick:100px}
+}
+@container (max-width:580px) and (orientation:landscape){
+  .handheld .twins{--stick:96px}
+  .handheld .twins .optics,.handheld .twins #ammo{width:80px}
+  .handheld .twins #scope{padding:0 2px;font-size:15px}
+  .handheld .twins #fire{right:calc(100% + 14px)}
+  .handheld .twins.southpaw #fire{right:auto;left:calc(100% + 14px)}
+  .handheld .twins .hud .help,.handheld .twins .mult{max-width:calc(100cqw - 407px - var(--safe-left) - var(--safe-right));padding:4px;font-size:14px}
+}
+@container (max-width:475px) and (orientation:landscape){
+  .handheld .twins .hud .help,.handheld .twins .mult{bottom:calc(var(--pad-edge) + 124px);max-width:53%}
+}
+.handheld .hud button{touch-action:none}
+.rotatable .pause #rotate{gap:6px;min-height:44px;color:#ffcc7b}
+
+.demoPads{position:absolute;inset:0;pointer-events:none}
+.handheld .twins .demoPads .lit span{background:#af580d!important;border-color:#ffca6c!important}
+.demoPads i{justify-content:center;align-items:center}
+@container (max-width:515px) or (orientation:portrait){
+  .handheld .twins .lesson{bottom:calc(var(--stick) + var(--pad-edge) + 10px)}
+}
+
+.clock.deadline{white-space:nowrap;padding:.11em .32em;background:#190f0cd6;border-radius:.14em;font-size:clamp(20px,3.8cqh,37px);color:#ffb15e}
+.handheld .hud .clock.deadline{font-size:17px}
 
 .editionLinks{position:absolute;right:calc(var(--edge) + var(--safe-right));bottom:calc(var(--edge) + var(--safe-bottom));display:flex;gap:12px;max-width:50cqw}
 .editionLinks button{background:#101814c9;padding:.5em .8em;min-height:44px;white-space:normal;overflow-wrap:anywhere;border:1px solid #fff5;border-radius:4px;font-size:clamp(16px,2.5vmin,27px)}
@@ -513,6 +581,14 @@ kbd{font:700 1em Barlow,sans-serif;text-transform:uppercase;white-space:pre;lett
 .itineraryRow{margin:.6em 0 1em;padding-bottom:.65em;border-bottom:1px solid #fff3}
 .itineraryRow .bar{border:none}
 .portrait{width:30%;border:1px solid #fff7;margin:.5em .5em 0 0}
+.fordAlbum{display:flex;gap:clamp(6px,1.2cqw,16px);justify-content:center;margin:1em auto .6em;width:min(100%,86cqw,790px)}
+.fordAlbum figure{margin:0;min-width:0;width:48%;border:3px solid #efe7d4;color:#1c271f;background:#efe7d4;text-shadow:none;overflow:hidden}
+.fordAlbum img{width:100%;aspect-ratio:1.6;object-fit:cover;display:block}
+.fordAlbum figcaption{font:italic clamp(16px,2.8vmin,24px)/1.26 Georgia,serif;text-align:center;padding:4px;overflow-wrap:anywhere}
+.photoFinish .fordAlbum{width:min(84cqw,95cqh,820px);margin:2cqh auto}
+.photoFinish .sub{display:flex;align-items:center;justify-content:center;gap:.5em;flex-wrap:wrap;line-height:1.15;margin:0 auto 1cqh}
+.photoFinish .sub .stars{margin:0}
+@container (max-height:460px){.photoFinish h2{font-size:8cqh}.photoFinish .fordAlbum{width:78cqh}.photoFinish .sub{font-size:15px}}
 .panel .links{flex-wrap:wrap;justify-content:center}
 .expeditionFinish,.itineraryMenu .panel,.equipmentMenu .panel{overflow-y:auto;overflow-wrap:anywhere}
 .expeditionFinish .sub{line-height:1.24;max-width:min(92%,42em);white-space:normal}
@@ -562,7 +638,7 @@ kbd{font:700 1em Barlow,sans-serif;text-transform:uppercase;white-space:pre;lett
 <body>
 <main id="game">
  <div id="cover" class="layer"></div>
- <canvas class="layer" id="field" aria-label="Hunt view" hidden></canvas>
+ <canvas class="layer" id="field" aria-label="Hunt view" tabindex="-1" hidden></canvas>
  <div id="screen" class="layer">
   <div class="loader" id="launch">
    <div>Wildtrace <b>2026</b></div>
@@ -597,13 +673,13 @@ function scriptFailed(){
   }
   const next=document.createElement('script');
   const number=++launchAttempts;
-  next.src='./game.9aad775f08262f.js?retry='+Date.now()+'-'+number;
+  next.src='./game.589ad6d619a82a.js?retry='+Date.now()+'-'+number;
   next.onerror=scriptFailed;
   document.getElementById('loadingText').textContent='Reconnecting to the valley…';
   setTimeout(()=>document.head.appendChild(next),number===1?200:1000);
 }
 </script>
-<script defer src="./game.9aad775f08262f.js?launch=2" onerror="scriptFailed()"></script>
+<script defer src="./game.589ad6d619a82a.js?launch=2" onerror="scriptFailed()"></script>
 <!-- Font credits
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 
